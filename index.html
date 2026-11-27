@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tribal Coffee Plantation</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g900:#1a3a1a;--g800:#2d5a2d;--g700:#3a7a3a;--g500:#4CAF50;--gold:#f2b134;--earth:#c8742b;--bg:#f1f5f1;--card:#fff;--text:#1c2b25;--muted:#6a7b73;--line:#e3ebe6;--red:#dc2626;--shadow:0 8px 24px rgba(26,58,26,.10);--radius:16px;--side:295px}
+body.dark{--bg:#0e1814;--card:#16241e;--text:#e6f1ea;--muted:#93aa9e;--line:#24372e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Inter",sans-serif;line-height:1.5}
+h1,h2,h3,h4{font-family:"Poppins",sans-serif}
+button,input,select{font:inherit}
+button{border:0;cursor:pointer}
+
+/* ===== LOGIN - NEE PIC ===== */
+.login-wrap{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,rgba(26,58,26,.92),rgba(45,90,45,.75)),url("coffee-login.jpg") center/cover,url("https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&q=60") center/cover}
+.login-wrap.hide{display:none}
+.login-card{width:min(430px,100%);background:#fff;border-radius:20px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.45);text-align:center;color:#1c2b25}
+.login-card .logo-big{width:70px;height:70px;margin:0 auto 12px;border-radius:18px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#f2b134,#c8742b)}
+.login-card h1{font-size:22px;line-height:1.3;margin-bottom:6px}
+.login-card p{font-size:13px;color:#6a7b73;margin-bottom:20px}
+.login-card .field{text-align:left;margin-bottom:14px}
+.login-card label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.login-card input{width:100%;padding:13px 14px;border:1.5px solid #e3ebe6;border-radius:11px;outline:none;background:#f3f6f4}
+.login-card input:focus{border-color:#4CAF50;background:#fff}
+.login-btn{width:100%;padding:14px;border-radius:11px;background:linear-gradient(135deg,#f2b134,#e8912b);color:#2b1a00;font-weight:700;font-size:15px;margin-top:6px}
+.login-hint{margin-top:14px;padding:10px;border-radius:10px;background:#fff8e6;font-size:12px;color:#7a4a28}
+.logout-link{background:none!important;color:#f2b134!important;font-size:13px;text-decoration:underline;margin-top:8px}
+
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);z-index:50;display:flex;flex-direction:column;padding:22px 16px;color:#fff;background:linear-gradient(180deg,rgba(20,50,20,.97),rgba(12,35,12,.99)),url("https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=60") center/cover;border-right:4px solid var(--gold);overflow-y:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:0 6px 18px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:18px}
+.logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,var(--gold),var(--earth))}
+.brand h2{font-size:15px;line-height:1.3}
+.brand small{display:block;margin-top:3px;font-size:11px;color:#b7dbca}
+.menu-label{font-size:11px;letter-spacing:1.5px;color:#8fb8a4;margin:14px 10px 8px}
+.menu a{display:flex;align-items:center;gap:12px;padding:12px 13px;margin-bottom:4px;border-radius:11px;color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+.menu a:hover{background:rgba(255,255,255,.1)}
+.menu a.active{background:linear-gradient(135deg,var(--gold),#e8912b);color:#2b1a00;font-weight:600}
+.badge{margin-left:auto;background:var(--red);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:20px;display:grid;place-items:center;padding:0 6px}
+.assist{margin-top:auto;padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
+.assist h4{color:var(--gold);font-size:14px;margin-bottom:6px}
+.assist p{font-size:13px;margin-bottom:12px;color:#e3f2ea}
+.assist button{width:100%;padding:10px;border-radius:9px;background:#fff;color:var(--g900);font-weight:600}
+.main{margin-left:var(--side);min-height:100vh}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:14px 30px;background:var(--card);border-bottom:1px solid var(--line)}
+.menu-toggle{display:none;width:42px;height:42px;border-radius:11px;background:var(--bg);font-size:20px;color:var(--text)}
+.search{flex:1;max-width:440px;position:relative}
+.search input{width:100%;padding:11px 14px 11px 40px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);outline:none}
+.search span{position:absolute;left:13px;top:50%;transform:translateY(-50%)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.icon-btn{width:44px;height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:19px}
+.lang-switch{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.lang-switch button{padding:10px 14px;font-weight:700;font-size:13px;background:transparent;color:var(--muted)}
+.lang-switch button.on{background:var(--g800);color:#fff}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--g700);color:#fff;font-weight:700;display:grid;place-items:center}
+.page{display:none;padding:28px 30px 50px;max-width:1380px;animation:fade .4s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page-head{margin-bottom:20px}
+.page-head h2{font-size:25px}
+.page-head p{color:var(--muted);font-size:14px}
+.hero{position:relative;height:400px;border-radius:22px;overflow:hidden;margin-bottom:22px;color:#fff}
+.slide{position:absolute;inset:0;display:flex;align-items:center;padding:0 44px;opacity:0;transition:opacity .8s;background-size:cover;background-position:center}
+.slide.on{opacity:1}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,35,10,.92),rgba(10,35,10,.30))}
+.slide>div{position:relative;max-width:700px}
+.tag{display:inline-block;margin-bottom:14px;padding:6px 14px;color:#ffe29b;border:1px solid rgba(242,177,52,.6);border-radius:30px;background:rgba(242,177,52,.14);font-size:12px}
+.hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.25;margin-bottom:12px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#e0f0e7;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:11px;font-weight:600;text-decoration:none;font-size:14px}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#e8912b);color:#2b1a00}
+.btn-ghost{color:#fff;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.13)}
+.btn-green{background:var(--g800);color:#fff}
+.dots{position:absolute;right:28px;bottom:20px;display:flex;gap:8px;z-index:2}
+.dots i{width:10px;height:10px;border-radius:10px;background:rgba(255,255,255,.5);cursor:pointer}
+.dots i.on{width:28px;background:var(--gold)}
+.ticker{display:flex;align-items:center;overflow:hidden;border-radius:12px;background:linear-gradient(90deg,#6b1f10,#9a3412);color:#fff;margin-bottom:28px}
+.ticker b{padding:14px 20px;background:rgba(0,0,0,.25);font-size:13px;white-space:nowrap}
+.ticker-track{overflow:hidden;flex:1}
+.ticker-inner{display:inline-block;white-space:nowrap;padding-left:100%;animation:scroll 28s linear infinite;font-size:14px}
+.ticker-inner span{margin-right:50px}
+@keyframes scroll{to{transform:translateX(-100%)}}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.icard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.icard-img{position:relative;height:170px;background-size:cover;background-position:center}
+.icard-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,35,10,.85))}
+.chip{position:absolute;z-index:1;left:14px;bottom:12px;background:var(--gold);color:#2b1a00;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px}
+.icard-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.icard-body h3{font-size:17px;margin-bottom:6px}
+.icard-body p{font-size:13px;color:var(--muted);margin-bottom:12px}
+.icard-body ul{list-style:none;display:grid;gap:6px;font-size:13px;margin-bottom:16px}
+.icard-body li::before{content:"✓";color:var(--g500);font-weight:700;margin-right:7px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:28px 0}
+.stat{position:relative;height:140px;border-radius:var(--radius);overflow:hidden;color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center}
+.stat::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,35,10,.25),rgba(10,35,10,.88))}
+.stat *{position:relative}
+.stat b{font-size:28px}
+.stat span{font-size:13px;color:#d7ebe0}
+.alert{display:flex;gap:14px;padding:16px 18px;border-radius:13px;margin-bottom:12px;border:1px solid}
+.alert.amber{background:rgba(217,119,6,.08);border-color:rgba(217,119,6,.3)}
+.alert.green{background:rgba(46,158,107,.09);border-color:rgba(46,158,107,.35)}
+.alert h4{font-size:15px}
+.alert p{font-size:13px;color:var(--muted)}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.field label{display:block;margin-bottom:6px;font-size:13px;font-weight:600}
+.field input,.field select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);outline:none}
+.table-card{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-top:20px}
+table{width:100%;min-width:760px;border-collapse:collapse;font-size:13px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:11px;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+.abtn{padding:6px 10px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--g700);font-size:12px}
+.abtn.del{color:var(--red)}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.panel p{color:var(--muted);font-size:14px;margin-bottom:10px}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;margin-bottom:26px}
+.about-img{min-height:320px;border-radius:var(--radius);background-size:cover;background-position:center}
+.toast{position:fixed;right:24px;bottom:24px;z-index:300;max-width:360px;padding:13px 18px;color:#fff;background:var(--g900);border-left:5px solid var(--gold);border-radius:11px;opacity:0;transform:translateY(80px);transition:.35s}
+.toast.show{opacity:1;transform:none}
+footer{padding:22px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+.welcome-bar{background:rgba(242,177,52,.15);border:1px solid rgba(242,177,52,.4);border-radius:12px;padding:15px 18px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.welcome-bar h3{font-size:18px}
+.welcome-bar p{font-size:13px;color:var(--muted)}
+@media(max-width:980px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}.main{margin-left:0}.menu-toggle{display:block}.split{grid-template-columns:1fr}.topbar,.page{padding-left:16px;padding-right:16px}.slide{padding:0 22px}.hero{height:430px}}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}.welcome-bar{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<div class="login-wrap" id="loginWrap">
+  <div class="login-card">
+    <div class="logo-big">☕</div>
+    <h1 data-i18n="loginTitle">గిరిజన కాఫీ తోటలు</h1>
+    <p data-i18n="loginSub">కొనసాగించడానికి లాగిన్ అవ్వండి</p>
+    <form id="loginForm">
+      <div class="field"><label data-i18n="userLabel">యూజర్ పేరు *</label><input id="loginUser" placeholder="యూజర్ పేరు" required></div>
+      <div class="field"><label data-i18n="passLabel">పాస్‌వర్డ్ *</label><input id="loginPass" type="password" placeholder="పాస్‌వర్డ్" required></div>
+      <button class="login-btn" type="submit" data-i18n="loginBtn">లాగిన్</button>
+      <p id="loginError" style="color:#dc2626;font-size:13px;margin-top:10px;display:none"></p>
+    </form>
+    <div class="login-hint">డెమో లాగిన్<br><b>యూజర్ పేరు:</b> admin &nbsp; | &nbsp; <b>పాస్‌వర్డ్:</b> 1234</div>
+  </div>
+</div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="logo">☕</div><div><h2 data-i18n="brand">గిరిజన కాఫీ తోటలు</h2><small data-i18n="brandSub">నిర్వహణ • అరకు • ASR జిల్లా</small></div></div>
+  <div class="menu-label" data-i18n="menuMain">ప్రధానం</div>
+  <nav class="menu">
+    <a href="#home" data-page="home" class="active"><span>🏠</span><span data-i18n="home">హోమ్</span></a>
+    <a href="#about" data-page="about"><span>ℹ️</span><span data-i18n="about">గురించి</span></a>
+    <a href="#dashboard" data-page="dashboard"><span>📊</span><span data-i18n="dashboard">డాష్‌బోర్డ్</span></a>
+    <a href="#farmer" data-page="farmer"><span>👨‍🌾</span><span data-i18n="farmers">రైతులు</span></a>
+    <a href="#plantation" data-page="plantation"><span>🌱</span><span data-i18n="plantation">తోట</span></a>
+    <a href="#production" data-page="production"><span>☕</span><span data-i18n="production">ఉత్పత్తి</span></a>
+  </nav>
+  <div class="menu-label" data-i18n="menuExplore">అన్వేషించండి</div>
+  <nav class="menu">
+    <a href="#benefits" data-page="benefits"><span>🌟</span><span data-i18n="benefits">ప్రయోజనాలు</span></a>
+    <a href="#help" data-page="help"><span>💬</span><span data-i18n="help">సహాయం</span></a>
+  </nav>
+  <div class="assist"><h4 data-i18n="assistTitle">సహాయం కావాలా?</h4><p data-i18n="assistText">GCC / కాఫీ బోర్డు హెల్ప్‌లైన్ ఉదయం 10 - సాయంత్రం 5, సోమ - శని</p><button type="button" onclick="go('help')" data-i18n="contactBtn">సంప్రదించండి</button><button class="logout-link" onclick="logout()" data-i18n="logoutBtn">లాగ్ అవుట్</button></div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <div class="search"><span>🔍</span><input id="searchInput" type="search" placeholder="రైతు, గ్రామం వెతకండి..."></div>
+    <div class="top-actions">
+      <div class="lang-switch"><button id="btnTe" class="on" onclick="setLang('te')">తెలుగు</button><button id="btnEn" onclick="setLang('en')">English</button></div>
+      <button class="icon-btn" id="themeBtn">🌙</button>
+      <button class="icon-btn" onclick="go('home')">🔔</button>
+      <div class="avatar" id="avatarLetter">A</div>
+    </div>
+  </div>
+
+  <section class="page active" id="page-home">
+    <div class="welcome-bar"><div><h3 id="welcomeText">స్వాగతం, Admin!</h3><p data-i18n="welcomeSub">ఇది నేటి సారాంశం</p></div><button class="btn btn-green" onclick="logout()" data-i18n="logoutBtn2">లాగ్ అవుట్</button></div>
+    <div class="hero">
+      <div class="slide on" data-img="photo-1447933601403-0c6688de566e"><div><span class="tag" data-i18n="tag1">🌿 సీజన్ 2026 – 27 • అరకు కాఫీ</span><h1 data-i18n="hero1">గిరిజన కాఫీ పోర్టల్‌కు స్వాగతం!</h1><p data-i18n="hero1p">రైతులను నమోదు చేయండి, తోటను నిర్వహించండి, ఉత్పత్తి & ఆదాయాన్ని చూడండి.</p><a class="btn btn-gold" href="#farmer" onclick="go('farmer');return false" data-i18n="addFarmerBtn">👨‍🌾 రైతును జోడించండి</a> <a class="btn btn-ghost" href="#dashboard" onclick="go('dashboard');return false" data-i18n="viewDash">డాష్‌బోర్డ్ చూడండి</a></div></div>
+      <div class="slide" data-img="photo-1500353391678-d7b57979d6d2"><div><span class="tag" data-i18n="tag2">🌱 కాఫీ తోట • 900 - 1100 మీటర్లు</span><h1 data-i18n="hero2">సేంద్రీయ అరకు కాఫీ</h1><p data-i18n="hero2p">నీడలో, రసాయన ఎరువులు లేకుండా పండే స్వచ్ఛమైన కాఫీ.</p><a class="btn btn-gold" href="#plantation" onclick="go('plantation');return false" data-i18n="addPlantBtn">తోటను జోడించండి</a></div></div>
+      <div class="slide" data-img="photo-1495474472287-4d71bcdd2085"><div><span class="tag" data-i18n="tag3">☕ ఉత్పత్తి • ఆదాయం</span><h1 data-i18n="hero3">ప్రతి కిలో ముఖ్యమే</h1><p data-i18n="hero3p">ఉత్పత్తిని కిలోలలో నమోదు చేయండి, డాష్‌బోర్డ్‌లో మొత్తం చూడండి.</p><a class="btn btn-gold" href="#production" onclick="go('production');return false" data-i18n="addProdBtn">ఉత్పత్తిని జోడించండి</a></div></div>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="ticker"><b data-i18n="tickerTitle">📣 తాజా వార్తలు</b><div class="ticker-track"><div class="ticker-inner"><span data-i18n="tick1">⚠️ కాఫీ ఏరే సీజన్ మొదలైంది - ఉత్పత్తిని అప్‌డేట్ చేయండి</span><span data-i18n="tick2">📄 GCC కి సరైన రికార్డులు ఇవ్వండి</span><span data-i18n="tick3">🏦 డాష్‌బోర్డ్‌లో ఆదాయం చూడండి</span></div></div></div>
+    <div class="stats">
+      <div class="stat" data-img="photo-1500382017468-9049fed747ef"><b id="statFarmers">0</b><span data-i18n="totalFarmers">మొత్తం రైతులు</span></div>
+      <div class="stat" data-img="photo-1448375240586-882707db888b"><b id="statPlants">0</b><span data-i18n="totalPlants">మొత్తం మొక్కలు</span></div>
+      <div class="stat" data-img="photo-1495474472287-4d71bcdd2085"><b id="statProd">0 Kg</b><span data-i18n="totalProd">మొత్తం ఉత్పత్తి</span></div>
+      <div class="stat" data-img="photo-1454165804606-c3d57bc86b40"><b id="statIncome">₹0</b><span data-i18n="estIncome">అంచనా ఆదాయం @ ₹350/కిలో</span></div>
+    </div>
+    <div class="page-head"><h2 data-i18n="alerts">హెచ్చరికలు</h2><p data-i18n="alertsSub">ముఖ్యమైన అప్‌డేట్‌లు</p></div>
+    <div class="alert amber"><span>⚠️</span><div><h4 data-i18n="alert1t">ఉత్పత్తి అప్‌డేట్ పెండింగ్</h4><p data-i18n="alert1p">ఏరిన తర్వాత వెంటనే ఉత్పత్తిని అప్‌డేట్ చేయండి.</p></div></div>
+    <div class="alert green"><span>✅</span><div><h4 data-i18n="alert2t">అన్ని రికార్డులు సేవ్ అయ్యాయి</h4><p data-i18n="alert2p">రైతు, తోట, ఉత్పత్తి వివరాలు బ్రౌజర్‌లో సేవ్ అవుతాయి.</p></div></div>
+  </section>
+
+  <section class="page" id="page-about">
+    <div class="page-head"><h2 data-i18n="aboutTitle">గిరిజన కాఫీ గురించి</h2><p data-i18n="aboutSub">అరకు లోయ • ASR జిల్లా • ఆంధ్రప్రదేశ్</p></div>
+    <div class="split">
+      <div class="about-img" data-img="photo-1447933601403-0c6688de566e"></div>
+      <div class="panel"><h3 data-i18n="intro">పరిచయం</h3><p data-i18n="introText">ఈ వ్యవస్థ గిరిజన రైతులకు కాఫీ తోటలను నిర్వహించడానికి, డిజిటల్ రికార్డులు ఉంచడానికి, ఉత్పత్తి & ఆదాయం లెక్కించడానికి సహాయపడుతుంది.</p><h3 data-i18n="arakuTitle">అరకు కాఫీ గురించి</h3><p data-i18n="arakuText">తూర్పు కనుమల్లో 900-1100 మీటర్ల ఎత్తులో, నీడనిచ్చే చెట్ల మధ్య సేంద్రీయంగా పండే అరబికా కాఫీ.</p></div>
+    </div>
+    <div class="grid">
+      <div class="panel"><h3 data-i18n="objTitle">🎯 లక్ష్యాలు</h3><p data-i18n="objText">• గిరిజన రైతులకు సహాయం<br>• తోటల నిర్వహణ మెరుగు<br>• రైతు & భూమి వివరాలు<br>• ఉత్పత్తిని పర్యవేక్షణ<br>• ఆదాయం పెంపు</p></div>
+      <div class="panel"><h3 data-i18n="benTitle">🌟 ప్రయోజనాలు</h3><p data-i18n="benText">• డిజిటల్ రికార్డులు, పేపర్ పని తక్కువ<br>• మొత్తం మొక్కలు, ఉత్పత్తి, ఆదాయం సులభం<br>• GCC & కాఫీ బోర్డుకు సరైన సమాచారం<br>• సమయం ఆదా</p></div>
+      <div class="panel"><h3 data-i18n="howTitle">⚙️ ఎలా పనిచేస్తుంది</h3><p data-i18n="howText">1. లాగిన్<br>2. హోమ్<br>3. రైతు జోడించండి<br>4. తోట జోడించండి<br>5. ఉత్పత్తి జోడించండి</p></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-dashboard">
+    <div class="page-head"><h2 data-i18n="dashboardTitle">డాష్‌బోర్డ్</h2><p data-i18n="dashSub">మీ డేటా నుండి లైవ్ మొత్తాలు</p></div>
+    <div class="stats">
+      <div class="stat" data-img="photo-1500382017468-9049fed747ef"><b id="dashFarmers">0</b><span data-i18n="totalFarmers2">మొత్తం రైతులు</span></div>
+      <div class="stat" data-img="photo-1448375240586-882707db888b"><b id="dashPlants">0</b><span data-i18n="totalPlants2">మొత్తం మొక్కలు</span></div>
+      <div class="stat" data-img="photo-1495474472287-4d71bcdd2085"><b id="dashProd">0 Kg</b><span data-i18n="totalProd2">మొత్తం ఉత్పత్తి</span></div>
+      <div class="stat" data-img="photo-1454165804606-c3d57bc86b40"><b id="dashIncome">₹0</b><span data-i18n="estIncome2">అంచనా ఆదాయం</span></div>
+    </div>
+    <div class="panel"><h3 data-i18n="summary">సారాంశం</h3><p id="summaryText">ఇంకా డేటా లేదు.</p><br><button class="btn btn-green" onclick="finalSubmit()" data-i18n="finalSubmit">చివరిగా సమర్పించండి</button><p id="submitMessage" style="margin-top:12px;font-weight:600"></p></div>
+  </section>
+
+  <section class="page" id="page-farmer">
+    <div class="page-head"><h2 data-i18n="farmerReg">రైతుల నమోదు</h2><p data-i18n="farmerRegSub">కొత్త గిరిజన రైతును నమోదు చేయండి</p></div>
+    <div class="form-card"><form id="farmerForm"><div class="fgrid">
+      <div class="field"><label data-i18n="fName">రైతు పేరు *</label><input id="name" placeholder="రైతు పేరు" required></div>
+      <div class="field"><label data-i18n="vName">గ్రామం పేరు *</label><input id="village" placeholder="గ్రామం పేరు" required></div>
+      <div class="field"><label data-i18n="phone">ఫోన్ నంబర్ *</label><input id="phone" type="tel" placeholder="ఫోన్ నంబర్" required></div>
+      <div class="field"><label>&nbsp;</label><button class="btn btn-green" style="width:100%;justify-content:center" type="submit" data-i18n="addFarmer">+ రైతును జోడించండి</button></div>
+    </div></form></div>
+    <div class="table-card"><table><thead><tr><th data-i18n="thName">పేరు</th><th data-i18n="thVillage">గ్రామం</th><th data-i18n="thPhone">ఫోన్</th><th data-i18n="thAction">చర్య</th></tr></thead><tbody id="farmerTable"></tbody></table><div class="empty" id="farmerEmpty" data-i18n="noFarmer">ఇంకా రైతులు లేరు. పైన జోడించండి.</div></div>
+  </section>
+
+  <section class="page" id="page-plantation">
+    <div class="page-head"><h2 data-i18n="plantTitle">తోటల నిర్వహణ</h2><p data-i18n="plantSub">మొక్కలు & భూమి విస్తీర్ణం జోడించండి</p></div>
+    <div class="form-card"><form id="plantForm"><div class="fgrid">
+      <div class="field"><label data-i18n="fName2">రైతు పేరు *</label><input id="farmerName" placeholder="రైతు పేరు" required></div>
+      <div class="field"><label data-i18n="plantsLabel">కాఫీ మొక్కల సంఖ్య *</label><input id="plants" type="number" min="1" placeholder="ఉదా: 500" required></div>
+      <div class="field"><label data-i18n="areaLabel">భూమి విస్తీర్ణం (ఎకరాలు) *</label><input id="area" type="number" step="any" min="0.01" placeholder="ఉదా: 2.5" required></div>
+      <div class="field"><label>&nbsp;</label><button class="btn btn-green" style="width:100%;justify-content:center" type="submit" data-i18n="addPlant">+ తోటను జోడించండి</button></div>
+    </div></form></div>
+    <div class="table-card"><table><thead><tr><th data-i18n="thFarmer">రైతు</th><th data-i18n="thPlants">మొక్కలు</th><th data-i18n="thArea">విస్తీర్ణం</th><th data-i18n="thAction2">చర్య</th></tr></thead><tbody id="plantTable"></tbody></table><div class="empty" id="plantEmpty" data-i18n="noPlant">ఇంకా తోటల డేటా లేదు.</div></div>
+  </section>
+
+  <section class="page" id="page-production">
+    <div class="page-head"><h2 data-i18n="prodTitle">కాఫీ ఉత్పత్తి నిర్వహణ</h2><p data-i18n="prodSub">ఉత్పత్తిని కిలోలలో జోడించండి</p></div>
+    <div class="form-card"><form id="productionForm"><div class="fgrid">
+      <div class="field"><label data-i18n="fName3">రైతు పేరు *</label><input id="prodFarmer" placeholder="రైతు పేరు" required></div>
+      <div class="field"><label data-i18n="prodKg">ఉత్పత్తి కిలోలలో *</label><input id="quantity" type="number" step="any" min="0.01" placeholder="ఉదా: 120" required></div>
+      <div class="field"><label>&nbsp;</label><button class="btn btn-green" style="width:100%;justify-content:center" type="submit" data-i18n="addProd">+ ఉత్పత్తిని జోడించండి</button></div>
+    </div></form></div>
+    <div class="table-card"><table><thead><tr><th data-i18n="thFarmer2">రైతు</th><th data-i18n="thProd">ఉత్పత్తి (కిలోలు)</th><th data-i18n="thAction3">చర్య</th></tr></thead><tbody id="productionTable"></tbody></table><div class="empty" id="prodEmpty" data-i18n="noProd">ఇంకా ఉత్పత్తి డేటా లేదు.</div></div>
+  </section>
+
+  <section class="page" id="page-benefits">
+    <div class="page-head"><h2 data-i18n="benPage">ప్రయోజనాలు</h2><p data-i18n="benPageSub">రైతులకు ఏమి లభిస్తుంది</p></div>
+    <div class="grid">
+      <div class="icard"><div class="icard-img" data-img="photo-1447933601403-0c6688de566e"><span class="chip" data-i18n="chip1">డిజిటల్ రికార్డులు</span></div><div class="icard-body"><h3 data-i18n="b1t">డిజిటల్ రికార్డులు</h3><p data-i18n="b1p">పేపర్ పని లేదు, అన్ని రికార్డులు బ్రౌజర్‌లో సురక్షితం.</p><ul><li data-i18n="b1l1">రైతు వివరాలు</li><li data-i18n="b1l2">తోట వివరాలు</li><li data-i18n="b1l3">ఉత్పత్తి చరిత్ర</li></ul></div></div>
+      <div class="icard"><div class="icard-img" data-img="photo-1495474472287-4d71bcdd2085"><span class="chip" data-i18n="chip2">ఆదాయ ట్రాకింగ్</span></div><div class="icard-body"><h3 data-i18n="b2t">ఆదాయ ట్రాకింగ్</h3><p data-i18n="b2p">ఆదాయ అంచనాను సులభంగా చూడండి.</p><ul><li data-i18n="b2l1">మొత్తం కిలోలు</li><li data-i18n="b2l2">₹350 / కిలో అంచనా</li><li data-i18n="b2l3">డాష్‌బోర్డ్ మొత్తాలు</li></ul></div></div>
+      <div class="icard"><div class="icard-img" data-img="photo-1500353391678-d7b57979d6d2"><span class="chip" data-i18n="chip3">సేంద్రీయ వ్యవసాయం</span></div><div class="icard-body"><h3 data-i18n="b3t">సేంద్రీయ & పర్యావరణ</h3><p data-i18n="b3p">సేంద్రీయ వ్యవసాయాన్ని ప్రోత్సహిస్తుంది.</p><ul><li data-i18n="b3l1">నీడలో పెరిగేది</li><li data-i18n="b3l2">పర్యావరణ స్నేహపూర్వక</li><li data-i18n="b3l3">ప్రీమియం అరకు నాణ్యత</li></ul></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-help">
+    <div class="page-head"><h2 data-i18n="helpTitle">సహాయం & మద్దతు</h2><p data-i18n="helpSub">సందేహాలు ఉంటే ఇక్కడ చూడండి</p></div>
+    <div class="panel"><h3 data-i18n="howUse">ఎలా వాడాలి?</h3><p data-i18n="howUseText">1. లాగిన్ → 2. హోమ్ → 3. రైతు జోడించండి → 4. తోట జోడించండి → 5. ఉత్పత్తి జోడించండి → 6. చివరిగా సమర్పించండి.</p><h3 style="margin-top:16px" data-i18n="contact">సంప్రదించండి</h3><p data-i18n="contactText">GCC కార్యాలయం - అరకు లోయ, ASR జిల్లా, ఆంధ్రప్రదేశ్.<br>సమయం: ఉదయం 10 - సాయంత్రం 5, సోమ - శని.</p></div>
+  </section>
+
+  <footer data-i18n="footer">© 2026 గిరిజన కాఫీ తోటల నిర్వహణ వ్యవస్థ • అరకు లోయ • ASR జిల్లా</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let currentLang="te";
+const T={
+te:{
+loginTitle:"గిరిజన కాఫీ తోటలు",loginSub:"కొనసాగించడానికి లాగిన్ అవ్వండి",userLabel:"యూజర్ పేరు *",passLabel:"పాస్‌వర్డ్ *",loginBtn:"లాగిన్",
+brand:"గిరిజన కాఫీ తోటలు",brandSub:"నిర్వహణ • అరకు • ASR జిల్లా",menuMain:"ప్రధానం",menuExplore:"అన్వేషించండి",home:"హోమ్",about:"గురించి",dashboard:"డాష్‌బోర్డ్",farmers:"రైతులు",plantation:"తోట",production:"ఉత్పత్తి",benefits:"ప్రయోజనాలు",help:"సహాయం",
+assistTitle:"సహాయం కావాలా?",assistText:"GCC / కాఫీ బోర్డు హెల్ప్‌లైన్ ఉదయం 10 - సాయంత్రం 5, సోమ - శని",contactBtn:"సంప్రదించండి",logoutBtn:"లాగ్ అవుట్",logoutBtn2:"లాగ్ అవుట్",welcomeSub:"ఇది నేటి సారాంశం",
+tag1:"🌿 సీజన్ 2026 – 27 • అరకు కాఫీ",hero1:"గిరిజన కాఫీ పోర్టల్‌కు స్వాగతం!",hero1p:"రైతులను నమోదు చేయండి, తోటను నిర్వహించండి, ఉత్పత్తి & ఆదాయాన్ని చూడండి.",addFarmerBtn:"👨‍🌾 రైతును జోడించండి",viewDash:"డాష్‌బోర్డ్ చూడండి",
+tag2:"🌱 కాఫీ తోట • 900 - 1100 మీటర్లు",hero2:"సేంద్రీయ అరకు కాఫీ",hero2p:"నీడలో, రసాయన ఎరువులు లేకుండా పండే స్వచ్ఛమైన కాఫీ.",addPlantBtn:"తోటను జోడించండి",
+tag3:"☕ ఉత్పత్తి • ఆదాయం",hero3:"ప్రతి కిలో ముఖ్యమే",hero3p:"ఉత్పత్తిని కిలోలలో నమోదు చేయండి, డాష్‌బోర్డ్‌లో మొత్తం చూడండి.",addProdBtn:"ఉత్పత్తిని జోడించండి",
+tickerTitle:"📣 తాజా వార్తలు",tick1:"⚠️ కాఫీ ఏరే సీజన్ మొదలైంది - ఉత్పత్తిని అప్‌డేట్ చేయండి",tick2:"📄 GCC కి సరైన రికార్డులు ఇవ్వండి",tick3:"🏦 డాష్‌బోర్డ్‌లో ఆదాయం చూడండి",
+totalFarmers:"మొత్తం రైతులు",totalPlants:"మొత్తం మొక్కలు",totalProd:"మొత్తం ఉత్పత్తి",estIncome:"అంచనా ఆదాయం @ ₹350/కిలో",totalFarmers2:"మొత్తం రైతులు",totalPlants2:"మొత్తం మొక్కలు",totalProd2:"మొత్తం ఉత్పత్తి",estIncome2:"అంచనా ఆదాయం",
+alerts:"హెచ్చరికలు",alertsSub:"ముఖ్యమైన అప్‌డేట్‌లు",alert1t:"ఉత్పత్తి అప్‌డేట్ పెండింగ్",alert1p:"ఏరిన తర్వాత వెంటనే ఉత్పత్తిని అప్‌డేట్ చేయండి.",alert2t:"అన్ని రికార్డులు సేవ్ అయ్యాయి",alert2p:"రైతు, తోట, ఉత్పత్తి వివరాలు బ్రౌజర్‌లో సేవ్ అవుతాయి.",
+aboutTitle:"గిరిజన కాఫీ గురించి",aboutSub:"అరకు లోయ • ASR జిల్లా • ఆంధ్రప్రదేశ్",intro:"పరిచయం",introText:"ఈ వ్యవస్థ గిరిజన రైతులకు కాఫీ తోటలను నిర్వహించడానికి, డిజిటల్ రికార్డులు ఉంచడానికి, ఉత్పత్తి & ఆదాయం లెక్కించడానికి సహాయపడుతుంది.",arakuTitle:"అరకు కాఫీ గురించి",arakuText:"తూర్పు కనుమల్లో 900-1100 మీటర్ల ఎత్తులో, నీడనిచ్చే చెట్ల మధ్య సేంద్రీయంగా పండే అరబికా కాఫీ.",
+objTitle:"🎯 లక్ష్యాలు",objText:"• గిరిజన రైతులకు సహాయం<br>• తోటల నిర్వహణ మెరుగు<br>• రైతు & భూమి వివరాలు<br>• ఉత్పత్తిని పర్యవేక్షణ<br>• ఆదాయం పెంపు",benTitle:"🌟 ప్రయోజనాలు",benText:"• డిజిటల్ రికార్డులు, పేపర్ పని తక్కువ<br>• మొత్తం మొక్కలు, ఉత్పత్తి, ఆదాయం సులభం<br>• GCC & కాఫీ బోర్డుకు సరైన సమాచారం<br>• సమయం ఆదా",howTitle:"⚙️ ఎలా పనిచేస్తుంది",howText:"1. లాగిన్<br>2. హోమ్<br>3. రైతు జోడించండి<br>4. తోట జోడించండి<br>5. ఉత్పత్తి జోడించండి",
+dashboardTitle:"డాష్‌బోర్డ్",dashSub:"మీ డేటా నుండి లైవ్ మొత్తాలు",summary:"సారాంశం",finalSubmit:"చివరిగా సమర్పించండి",
+farmerReg:"రైతుల నమోదు",farmerRegSub:"కొత్త గిరిజన రైతును నమోదు చేయండి",fName:"రైతు పేరు *",vName:"గ్రామం పేరు *",phone:"ఫోన్ నంబర్ *",addFarmer:"+ రైతును జోడించండి",thName:"పేరు",thVillage:"గ్రామం",thPhone:"ఫోన్",thAction:"చర్య",noFarmer:"ఇంకా రైతులు లేరు. పైన జోడించండి.",
+plantTitle:"తోటల నిర్వహణ",plantSub:"మొక్కలు & భూమి విస్తీర్ణం జోడించండి",fName2:"రైతు పేరు *",plantsLabel:"కాఫీ మొక్కల సంఖ్య *",areaLabel:"భూమి విస్తీర్ణం (ఎకరాలు) *",addPlant:"+ తోటను జోడించండి",thFarmer:"రైతు",thPlants:"మొక్కలు",thArea:"విస్తీర్ణం",thAction2:"చర్య",noPlant:"ఇంకా తోటల డేటా లేదు.",
+prodTitle:"కాఫీ ఉత్పత్తి నిర్వహణ",prodSub:"ఉత్పత్తిని కిలోలలో జోడించండి",fName3:"రైతు పేరు *",prodKg:"ఉత్పత్తి కిలోలలో *",addProd:"+ ఉత్పత్తిని జోడించండి",thFarmer2:"రైతు",thProd:"ఉత్పత్తి (కిలోలు)",thAction3:"చర్య",noProd:"ఇంకా ఉత్పత్తి డేటా లేదు.",
+benPage:"ప్రయోజనాలు",benPageSub:"రైతులకు ఏమి లభిస్తుంది",chip1:"డిజిటల్ రికార్డులు",chip2:"ఆదాయ ట్రాకింగ్",chip3:"సేంద్రీయ వ్యవసాయం",b1t:"డిజిటల్ రికార్డులు",b1p:"పేపర్ పని లేదు, అన్ని రికార్డులు బ్రౌజర్‌లో సురక్షితం.",b1l1:"రైతు వివరాలు",b1l2:"తోట వివరాలు",b1l3:"ఉత్పత్తి చరిత్ర",b2t:"ఆదాయ ట్రాకింగ్",b2p:"ఆదాయ అంచనాను సులభంగా చూడండి.",b2l1:"మొత్తం కిలోలు",b2l2:"₹350 / కిలో అంచనా",b2l3:"డాష్‌బోర్డ్ మొత్తాలు",b3t:"సేంద్రీయ & పర్యావరణ",b3p:"సేంద్రీయ వ్యవసాయాన్ని ప్రోత్సహిస్తుంది.",b3l1:"నీడలో పెరిగేది",b3l2:"పర్యావరణ స్నేహపూర్వక",b3l3:"ప్రీమియం అరకు నాణ్యత",
+helpTitle:"సహాయం & మద్దతు",helpSub:"సందేహాలు ఉంటే ఇక్కడ చూడండి",howUse:"ఎలా వాడాలి?",howUseText:"1. లాగిన్ → 2. హోమ్ → 3. రైతు జోడించండి → 4. తోట జోడించండి → 5. ఉత్పత్తి జోడించండి → 6. చివరిగా సమర్పించండి.",contact:"సంప్రదించండి",contactText:"GCC కార్యాలయం - అరకు లోయ, ASR జిల్లా, ఆంధ్రప్రదేశ్.<br>సమయం: ఉదయం 10 - సాయంత్రం 5, సోమ - శని.",footer:"© 2026 గిరిజన కాఫీ తోటల నిర్వహణ వ్యవస్థ • అరకు లోయ • ASR జిల్లా"
+},
+en:{
+loginTitle:"Tribal Coffee Plantation",loginSub:"Login to continue",userLabel:"Username *",passLabel:"Password *",loginBtn:"Login",
+brand:"Tribal Coffee Plantation",brandSub:"Management • Araku • ASR District",menuMain:"MAIN",menuExplore:"EXPLORE",home:"Home",about:"About",dashboard:"Dashboard",farmers:"Farmers",plantation:"Plantation",production:"Production",benefits:"Benefits",help:"Help",
+assistTitle:"Need assistance?",assistText:"GCC / Coffee Board helpline 10 AM - 5 PM, Mon - Sat",contactBtn:"Contact Support",logoutBtn:"Logout",logoutBtn2:"Logout",welcomeSub:"Here is today's summary",
+tag1:"🌿 Season 2026 - 27 • Araku Coffee",hero1:"Welcome to Tribal Coffee Portal!",hero1p:"Register farmers, manage plantation, track production and income - all in one portal.",addFarmerBtn:"👨‍🌾 Add Farmer",viewDash:"View Dashboard",
+tag2:"🌱 Coffee Plantation • 900 - 1100 Meters",hero2:"Organic Araku Coffee",hero2p:"Shade grown, without chemical fertilizers, pure coffee.",addPlantBtn:"Add Plantation",
+tag3:"☕ Production • Income",hero3:"Every Kg Counts",hero3p:"Enter production in Kg, see total in Dashboard.",addProdBtn:"Add Production",
+tickerTitle:"📣 LATEST NEWS",tick1:"⚠️ Coffee picking season started - Update production",tick2:"📄 Give correct records to GCC",tick3:"🏦 Check income in Dashboard",
+totalFarmers:"Total Farmers",totalPlants:"Total Plants",totalProd:"Total Production",estIncome:"Estimated Income @ ₹350/Kg",totalFarmers2:"Total Farmers",totalPlants2:"Total Plants",totalProd2:"Total Production",estIncome2:"Estimated Income",
+alerts:"Alerts & Notifications",alertsSub:"Important updates",alert1t:"Production Update Pending",alert1p:"After picking, update production immediately.",alert2t:"All Records Saved",alert2p:"Farmer, Plantation, Production details are saved in browser.",
+aboutTitle:"About Tribal Coffee",aboutSub:"Araku Valley • ASR District • Andhra Pradesh",intro:"Introduction",introText:"This system helps tribal farmers manage coffee plantation, maintain digital records and calculate production & income.",arakuTitle:"About Araku Coffee",arakuText:"Araku Valley in Eastern Ghats, 900-1100 meters height, Arabica coffee grown under shade trees, organic.",
+objTitle:"🎯 Objectives",objText:"• Support tribal farmers<br>• Improve plantation management<br>• Maintain farmer & land details<br>• Monitor production<br>• Improve income",benTitle:"🌟 Benefits",benText:"• Digital records, less paperwork<br>• Total plants, production, income easy<br>• Correct info to GCC & Coffee Board<br>• Time saving",howTitle:"⚙️ How it Works",howText:"1. Login<br>2. Home<br>3. Add Farmer<br>4. Add Plantation<br>5. Add Production",
+dashboardTitle:"Dashboard",dashSub:"Live totals from your data",summary:"Summary",finalSubmit:"Final Submit",
+farmerReg:"Farmer Registration",farmerRegSub:"Register new tribal farmer",fName:"Farmer Name *",vName:"Village Name *",phone:"Phone Number *",addFarmer:"+ Add Farmer",thName:"Name",thVillage:"Village",thPhone:"Phone",thAction:"Action",noFarmer:"No farmers yet. Add farmer above.",
+plantTitle:"Plantation Management",plantSub:"Add plants & land area",fName2:"Farmer Name *",plantsLabel:"Number of Coffee Plants *",areaLabel:"Land Area (Acres) *",addPlant:"+ Add Plantation",thFarmer:"Farmer",thPlants:"Plants",thArea:"Area",thAction2:"Action",noPlant:"No plantation data yet.",
+prodTitle:"Coffee Production Management",prodSub:"Add production in Kg",fName3:"Farmer Name *",prodKg:"Production in Kg *",addProd:"+ Add Production",thFarmer2:"Farmer",thProd:"Production (Kg)",thAction3:"Action",noProd:"No production data yet.",
+benPage:"Benefits",benPageSub:"What farmers get",chip1:"Digital Records",chip2:"Income Tracking",chip3:"Organic Farming",b1t:"Digital Records",b1p:"No paperwork, all records safe in browser.",b1l1:"Farmer details",b1l2:"Plantation details",b1l3:"Production history",b2t:"Income Tracking",b2p:"See income estimate easily.",b2l1:"Total Kg",b2l2:"₹350 / Kg estimate",b2l3:"Dashboard totals",b3t:"Organic & Eco-Friendly",b3p:"Promotes organic farming.",b3l1:"Shade grown",b3l2:"Eco friendly",b3l3:"Premium Araku quality",
+helpTitle:"Help & Support",helpSub:"Doubts? Check here",howUse:"How to use?",howUseText:"1. Login → 2. Home → 3. Add Farmer → 4. Add Plantation → 5. Add Production → 6. Final Submit.",contact:"Contact",contactText:"GCC Office - Araku Valley, ASR District, Andhra Pradesh.<br>Time: 10 AM - 5 PM, Mon - Sat.",footer:"© 2026 Tribal Coffee Plantation Management System • Araku Valley • ASR District"
+}
+};
+function setLang(l){
+  currentLang=l;
+  document.getElementById("btnTe").classList.toggle("on",l=="te");
+  document.getElementById("btnEn").classList.toggle("on",l=="en");
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    let k=el.getAttribute("data-i18n");
+    if(T[l][k]!==undefined) el.innerHTML=T[l][k];
+  });
+  // placeholders
+  let ph = l=="te" ? {search:"రైతు, గ్రామం వెతకండి...",name:"రైతు పేరు",village:"గ్రామం పేరు",phone:"ఫోన్ నంబర్",farmerName:"రైతు పేరు",plants:"ఉదా: 500",area:"ఉదా: 2.5",prodFarmer:"రైతు పేరు",qty:"ఉదా: 120",loginUser:"యూజర్ పేరు",loginPass:"పాస్‌వర్డ్"} : {search:"Search farmer, village...",name:"Farmer Name",village:"Village Name",phone:"Phone Number",farmerName:"Farmer Name",plants:"Ex: 500",area:"Ex: 2.5",prodFarmer:"Farmer Name",qty:"Ex: 120",loginUser:"Username",loginPass:"Password"};
+  document.getElementById("searchInput").placeholder=ph.search;
+  document.getElementById("name").placeholder=ph.name;
+  document.getElementById("village").placeholder=ph.village;
+  document.getElementById("phone").placeholder=ph.phone;
+  document.getElementById("farmerName").placeholder=ph.farmerName;
+  document.getElementById("plants").placeholder=ph.plants;
+  document.getElementById("area").placeholder=ph.area;
+  document.getElementById("prodFarmer").placeholder=ph.prodFarmer;
+  document.getElementById("quantity").placeholder=ph.qty;
+  document.getElementById("loginUser").placeholder=ph.loginUser;
+  document.getElementById("loginPass").placeholder=ph.loginPass;
+  render();
+}
+let loggedUser=localStorage.getItem("coffeeUser")||"";
+function checkLogin(){
+  if(loggedUser){
+    document.getElementById("loginWrap").classList.add("hide");
+    document.getElementById("welcomeText").textContent = currentLang=="te" ? `స్వాగతం, ${loggedUser}!` : `Welcome, ${loggedUser}!`;
+    document.getElementById("avatarLetter").textContent=loggedUser.charAt(0).toUpperCase();
+    go('home');
+  } else { document.getElementById("loginWrap").classList.remove("hide"); }
+}
+document.getElementById("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  let u=document.getElementById("loginUser").value.trim();
+  let p=document.getElementById("loginPass").value.trim();
+  if(!u||!p){ document.getElementById("loginError").style.display="block"; document.getElementById("loginError").textContent = currentLang=="te" ? "యూజర్ పేరు & పాస్‌వర్డ్ ఇవ్వండి!" : "Please enter Username & Password!"; return; }
+  loggedUser=u; localStorage.setItem("coffeeUser",u);
+  document.getElementById("loginError").style.display="none";
+  showToast(currentLang=="te" ? "లాగిన్ విజయవంతం!" : "Login Successful!");
+  checkLogin();
+});
+function logout(){ localStorage.removeItem("coffeeUser"); loggedUser=""; document.getElementById("loginUser").value=""; document.getElementById("loginPass").value=""; checkLogin(); showToast(currentLang=="te" ? "లాగ్ అవుట్ అయ్యారు" : "Logged Out"); }
+const slides=document.querySelectorAll('.slide'),dotsBox=document.getElementById('dots'); let cur=0;
+slides.forEach((_,i)=>{let d=document.createElement('i'); if(i==0)d.classList.add('on'); d.onclick=()=>showSlide(i); dotsBox.appendChild(d);});
+function showSlide(i){cur=i; slides.forEach((s,j)=>s.classList.toggle('on',j==i)); dotsBox.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j==i));}
+setInterval(()=>showSlide((cur+1)%slides.length),5000);
+document.querySelectorAll('[data-img]').forEach(el=>{el.style.backgroundImage=`url("https://images.unsplash.com/${el.dataset.img}?auto=format&fit=crop&w=900&q=60")`});
+function go(page){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('page-'+page).classList.add('active'); document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('active',a.dataset.page==page)); document.getElementById('sidebar').classList.remove('open'); window.scrollTo({top:0,behavior:'smooth'}); location.hash=page; }
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.page);}));
+document.getElementById('menuToggle').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark'); document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';};
+let farmers=JSON.parse(localStorage.getItem("farmers")||"[]");
+let plantations=JSON.parse(localStorage.getItem("plantations")||"[]");
+let productions=JSON.parse(localStorage.getItem("productions")||"[]");
+function saveData(){localStorage.setItem("farmers",JSON.stringify(farmers));localStorage.setItem("plantations",JSON.stringify(plantations));localStorage.setItem("productions",JSON.stringify(productions));}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function deleteText(){ return currentLang=="te" ? "తొలగించు" : "Delete"; }
+function render(){
+  document.getElementById("farmerTable").innerHTML=farmers.map((f,i)=>`<tr><td>${esc(f.name)}</td><td>${esc(f.village)}</td><td>${esc(f.phone)}</td><td><button class="abtn del" onclick="deleteFarmer(${i})">${deleteText()}</button></td></tr>`).join("");
+  document.getElementById("plantTable").innerHTML=plantations.map((p,i)=>`<tr><td>${esc(p.name)}</td><td>${p.plants}</td><td>${p.area} ${currentLang=="te"?"ఎకరాలు":"Acres"}</td><td><button class="abtn del" onclick="deletePlantation(${i})">${deleteText()}</button></td></tr>`).join("");
+  document.getElementById("productionTable").innerHTML=productions.map((p,i)=>`<tr><td>${esc(p.name)}</td><td>${p.quantity} ${currentLang=="te"?"కిలోలు":"Kg"}</td><td><button class="abtn del" onclick="deleteProduction(${i})">${deleteText()}</button></td></tr>`).join("");
+  document.getElementById("farmerEmpty").style.display=farmers.length?'none':'block';
+  document.getElementById("plantEmpty").style.display=plantations.length?'none':'block';
+  document.getElementById("prodEmpty").style.display=productions.length?'none':'block';
+  let totalPlants=plantations.reduce((s,p)=>s+Number(p.plants),0);
+  let totalProd=productions.reduce((s,p)=>s+Number(p.quantity),0);
+  let income=totalProd*350;
+  document.getElementById("statFarmers").textContent=farmers.length;
+  document.getElementById("statPlants").textContent=totalPlants;
+  document.getElementById("statProd").textContent=totalProd+" Kg";
+  document.getElementById("statIncome").textContent="₹"+income.toLocaleString('en-IN');
+  document.getElementById("dashFarmers").textContent=farmers.length;
+  document.getElementById("dashPlants").textContent=totalPlants;
+  document.getElementById("dashProd").textContent=totalProd+" Kg";
+  document.getElementById("dashIncome").textContent="₹"+income.toLocaleString('en-IN');
+  let sum = currentLang=="te" ? `${farmers.length} మంది రైతులు, ${totalPlants} మొక్కలు, ${totalProd} కిలోల ఉత్పత్తి. అంచనా ఆదాయం ₹${income.toLocaleString('en-IN')}.` : `${farmers.length} farmers, ${totalPlants} plants, ${totalProd} Kg production. Estimated income ₹${income.toLocaleString('en-IN')}.`;
+  document.getElementById("summaryText").textContent=farmers.length?sum:(currentLang=="te"?"ఇంకా డేటా లేదు. రైతును జోడించండి.":"No data yet. Add farmer.");
+  document.querySelectorAll('.menu a[data-page="farmer"] .badge').forEach(b=>b.remove());
+  if(farmers.length){let b=document.createElement('span');b.className='badge';b.textContent=farmers.length;document.querySelector('.menu a[data-page="farmer"]').appendChild(b);}
+}
+document.getElementById("farmerForm").addEventListener("submit",function(e){e.preventDefault();farmers.push({name:document.getElementById("name").value.trim(),village:document.getElementById("village").value.trim(),phone:document.getElementById("phone").value.trim()});saveData();render();this.reset();showToast(currentLang=="te"?"రైతు జోడించబడ్డారు!":"Farmer Added!");});
+document.getElementById("plantForm").addEventListener("submit",function(e){e.preventDefault();plantations.push({name:document.getElementById("farmerName").value.trim(),plants:Number(document.getElementById("plants").value),area:Number(document.getElementById("area").value)});saveData();render();this.reset();showToast(currentLang=="te"?"తోట జోడించబడింది!":"Plantation Added!");});
+document.getElementById("productionForm").addEventListener("submit",function(e){e.preventDefault();productions.push({name:document.getElementById("prodFarmer").value.trim(),quantity:Number(document.getElementById("quantity").value)});saveData();render();this.reset();showToast(currentLang=="te"?"ఉత్పత్తి జోడించబడింది!":"Production Added!");});
+function deleteFarmer(i){let n=farmers[i].name.toLowerCase();if(confirm(currentLang=="te"?`Delete ${farmers[i].name} ? తొలగించాలా?`:`Delete ${farmers[i].name} ?`)){farmers.splice(i,1);plantations=plantations.filter(p=>p.name.toLowerCase()!==n);productions=productions.filter(p=>p.name.toLowerCase()!==n);saveData();render();}}
+function deletePlantation(i){if(confirm(currentLang=="te"?"ఈ తోటను తొలగించాలా?":"Delete this plantation?")){plantations.splice(i,1);saveData();render();}}
+function deleteProduction(i){if(confirm(currentLang=="te"?"ఈ ఉత్పత్తిని తొలగించాలా?":"Delete this production?")){productions.splice(i,1);saveData();render();}}
+function finalSubmit(){let m=document.getElementById("submitMessage");if(!farmers.length||!plantations.length||!productions.length){m.style.color="red";m.textContent=currentLang=="te"?"దయచేసి రైతు, తోట, ఉత్పత్తి వివరాలు నమోదు చేయండి!":"Please enter Farmer, Plantation and Production details!";return;}m.style.color="green";m.textContent=currentLang=="te"?"విజయవంతంగా సమర్పించబడింది!":"Successfully Submitted!";showToast(m.textContent);}
+setLang('te');
+checkLogin();
+</script>
+</body>
+</html>
